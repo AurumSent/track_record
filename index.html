@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Sentinel — Track Record</title>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="page-build" content="2026-12-16.11">
+<script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<style>
+:root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;font-variant-numeric:tabular-nums}
+body::before{content:"";display:block;height:6px;background:var(--forest);border-bottom:3px solid var(--coral)}
+a{color:var(--forest)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 64px}
+header{padding:34px 0 0}
+header .wrap{background:var(--forest);color:#F3EADB;border-radius:22px;padding:34px 38px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header .wrap::after{content:"AS";position:absolute;right:18px;top:-28px;font-family:var(--serif);font-size:150px;color:rgba(243,234,219,.07);letter-spacing:-.05em;pointer-events:none}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#FFB59A;font-weight:700}
+h1{color:#F3EADB;font-family:var(--serif);font-size:46px;font-weight:400;letter-spacing:.01em;line-height:1.05;position:relative;z-index:1}
+.badge{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#22392E;background:var(--coral);border-radius:999px;padding:4px 11px;vertical-align:middle;margin-left:14px}
+.sub{font-family:var(--serif);font-style:italic;color:#E7DFCB;font-size:15.5px;margin-top:14px;max-width:680px;position:relative;z-index:1}
+.updated-pill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#F3EADB;background:rgba(243,234,219,.10);border:1px solid rgba(243,234,219,.35);border-radius:999px;padding:8px 14px;position:relative;z-index:1}
+.updated-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,127,80,.25)}
+.refresh-btn{display:inline-flex;align-items:center;gap:7px;margin-top:22px;margin-left:14px;background:var(--coral);border:2px solid #FFB59A;color:#22392E;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;min-height:46px;border-radius:999px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);position:relative;z-index:1}
+.refresh-btn:hover{transform:translateY(-1px)}
+.checked-line{display:none;margin-top:14px;font-size:13.5px;font-weight:600;color:#22392E;background:#F3EADB;border-left:5px solid var(--coral);border-radius:10px;padding:11px 15px;position:relative;z-index:1}
+.checked-line.show{display:block}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(243,234,219,.10);border:1.5px solid rgba(243,234,219,.55);color:#F3EADB;font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.theme-btn:focus-visible,.refresh-btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.refresh-btn:disabled{opacity:.55;cursor:wait}
+.refresh-btn.loading .spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meta{color:#E7DFCB;font-size:12.5px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(243,234,219,.30);position:relative;z-index:1}
+.meta b{color:#fff;font-weight:700}
+.pin-overlay{display:none;position:fixed;inset:0;background:rgba(30,51,41,.65);z-index:50;align-items:center;justify-content:center;padding:16px}
+.pin-overlay.open{display:flex}
+.pin-card{background:var(--paper);border-top:5px solid var(--coral);border-radius:18px;box-shadow:var(--shadow);padding:30px;max-width:330px;width:100%;text-align:center}
+.pin-card h3{font-family:var(--serif);font-size:21px;font-weight:400;margin-bottom:6px}
+.pin-card p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.pin-card input{width:170px;text-align:center;font-size:24px;letter-spacing:9px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
+.pin-card input:focus{border-color:var(--coral)}
+.pin-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
+.pin-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.pin-actions button{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1px solid var(--rule);border-radius:999px;background:none;color:var(--muted)}
+.pin-actions .pin-go{background:var(--forest);border-color:var(--forest);color:#F3EADB}
+.gate-overlay{display:none;position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,var(--forest) 0%,var(--forest2) 70%);align-items:center;justify-content:center;padding:20px}
+.gate-overlay.open{display:flex}
+.gate-card{background:var(--paper);border-top:5px solid var(--coral);border-radius:20px;box-shadow:var(--shadow);padding:38px 34px;max-width:380px;width:100%;text-align:center}
+.gate-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--coral-ink)}
+.gate-card h2{font-family:var(--serif);font-size:30px;font-weight:400;margin:10px 0 8px;color:var(--ink)}
+.gate-card p{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.gate-card input{width:170px;text-align:center;font-size:24px;letter-spacing:9px;padding:10px 6px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
+.gate-card input:focus{border-color:var(--coral)}
+.gate-err{display:none;color:var(--neg);font-size:12.5px;margin-top:10px}
+.gate-go{display:block;margin:18px auto 0;background:var(--forest);border:1px solid var(--forest);color:#F3EADB;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:12px 26px;cursor:pointer;border-radius:999px}
+.gate-note{font-size:11.5px;color:var(--muted);margin-top:16px;font-style:italic}
+#live-note{display:none;font-size:13px;color:var(--muted);margin:22px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--rule-soft);border-left:5px solid var(--forest);border-radius:12px}
+#live-note.err{display:block;color:var(--neg);border-left-color:var(--coral)}
+#live-note.ok{display:block}
+.panel{background:var(--surface);border:1px solid var(--rule-soft);border-radius:18px;box-shadow:0 10px 28px rgba(45,73,59,.09);padding:22px 24px;margin-top:18px}
+.panel h3{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.24em;color:var(--coral-ink);margin-bottom:10px}
+#live-panel{border-top:5px solid var(--coral)}
+.recon{font-family:var(--serif);font-size:18px}
+.recon .muted{color:var(--muted);font-size:13px}
+.costline{font-size:13px;color:var(--muted);margin-top:8px}
+.note{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 4px}
+.kpi{background:var(--surface);border:1px solid var(--rule-soft);border-top:4px solid var(--forest);border-radius:16px;box-shadow:0 10px 24px rgba(45,73,59,.09);padding:18px 18px 15px}
+.kpi:nth-child(2),.kpi:nth-child(3){border-top-color:var(--coral)}
+.kpi .l{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+.kpi .v{font-family:var(--serif);font-size:27px;font-weight:400;margin-top:6px;line-height:1.15}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.tabs{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap;background:var(--forest);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.tabs button{background:none;border:none;border-radius:10px;padding:10px 14px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D8DCCB;cursor:pointer}
+.tabs button:hover{color:#fff;background:rgba(243,234,219,.12)}
+.tabs button.active{color:#22392E;background:var(--coral)}
+.tab{display:none;padding:28px 4px 8px;margin-bottom:16px;overflow-x:auto}
+.tab.active{display:block}
+.tab h2{color:var(--forest);font-family:var(--serif);font-size:25px;font-weight:400;margin-bottom:5px}
+.tab h2::after{content:"";display:block;width:54px;height:3px;background:var(--coral);border-radius:2px;margin-top:8px}
+.tab .hint{font-size:13px;color:var(--muted);margin:10px 0 18px;font-style:italic}
+#chart{background:var(--surface);border:1px solid var(--rule-soft);border-radius:18px;box-shadow:0 10px 28px rgba(45,73,59,.09);padding:18px}
+table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--surface);border:1px solid var(--rule-soft);border-radius:14px;overflow:hidden}
+th{text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#F3EADB;background:var(--forest);padding:11px 10px}
+td{padding:10px;border-bottom:1px solid var(--rule-soft)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#F8F0DC}
+.num{text-align:right}
+.buy{color:var(--pos);font-weight:700}.sell{color:var(--neg);font-weight:700}
+.chart-card{background:var(--surface);border:1px solid var(--rule-soft);border-top:4px solid var(--forest);border-radius:16px;box-shadow:0 10px 24px rgba(45,73,59,.09);padding:18px;margin-bottom:16px}.chart-card h3{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.22em;color:var(--coral-ink);margin-bottom:12px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.chart-grid{grid-template-columns:1fr}}.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.ctl button{background:var(--surface);border:1.5px solid var(--rule);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.ctl button.active{background:var(--forest);color:#F3EADB;border-color:var(--forest)}.ctl button:hover{border-color:var(--coral)}th.sortable{cursor:pointer}th.sortable:hover{background:var(--forest2)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--rule-soft);border-left:4px solid var(--forest);border-radius:14px;padding:15px}
+.stat .l{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+.stat .v{font-family:var(--serif);font-size:20px;margin-top:5px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:38px;padding-top:18px;border-top:3px double var(--rule);font-style:italic}
+#chart circle{cursor:pointer}
+@media(max-width:760px){header .wrap{padding:26px 20px}h1{font-size:34px}.kpis{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.tabs{gap:4px}.tabs button{padding:9px 10px;font-size:10px}.refresh-btn{margin-left:0}.badge{display:block;width:max-content;margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[data-theme="dark"]{--paper:#16261E;--surface:#22392E;--ink:#F3EADB;--muted:#D8DCCB;--forest:#2D493B;--gold:#F3EADB;--gold-soft:#A9BFA9;--coral:#FF7F50;--coral-ink:#FFB59A;--rule:#5A7A68;--rule-soft:#33503F;--pos:#A9D8B2;--neg:#FFB59A;--chart-grid:#33503F;--chart-axis:#D8DCCB;--chart-balance:#A9BFA9;--chart-equity:#F3EADB;--shadow:0 18px 40px rgba(0,0,0,.35)}
+html[data-theme="dark"] tbody tr:hover td{background:#2D493B}
+html[data-theme="dark"] .tab h2{color:#F3EADB}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="header-top"><div class="eyebrow">Aurum Sentinel &nbsp;·&nbsp; Est. 2026</div>
+<button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Toggle dark or light mode"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
+<h1>Track Record<span class="badge">Demo trading</span></h1>
+<div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
+<button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
+<div class="checked-line" id="checked-line" aria-live="polite"></div>
+<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.</div>
+<div class="meta" id="meta-line">Loading latest record…</div>
+</div></header>
+<div class="pin-overlay" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+<div class="pin-card">
+<h3 id="pin-title">Enter PIN to refresh</h3>
+<p>Enter your 4-digit PIN to load the latest results.</p>
+<input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="4-digit PIN">
+<div class="pin-err" id="pin-err">Incorrect PIN — please try again.</div>
+<div class="pin-actions"><button type="button" id="pin-cancel">Cancel</button><button type="button" class="pin-go" id="pin-go">Refresh</button></div>
+</div>
+</div>
+<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+<div class="gate-card">
+<div class="gate-eyebrow">Aurum Sentinel</div>
+<h2 id="gate-title">Private track record</h2>
+<p id="gate-msg">This record is private. Open your personal share link, or enter your owner key.</p>
+<input id="gate-input" type="password" autocomplete="off" aria-label="Owner key" placeholder="Owner key" style="width:100%;max-width:300px;font-size:14px;letter-spacing:0;padding:12px">
+<div class="gate-err" id="gate-err">That key or link is not valid, expired, or revoked.</div>
+<button type="button" class="gate-go" id="gate-go">Unlock</button>
+<div class="gate-note">Demo simulation — not a broker account, no real funds traded.</div>
+</div>
+</div>
+<div class="wrap">
+<div id="live-note" class="ok" style="display:block">Loading latest record…</div>
+<div class="panel" id="admin-panel" style="display:none;border-top:5px solid var(--coral)"><h3>Owner controls</h3>
+<div class="note" id="admin-status">Checking access…</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<button type="button" class="gate-go" id="admin-lock" style="margin:0">Lock site</button>
+<button type="button" class="gate-go" id="admin-unlock" style="margin:0">Unlock site</button>
+<button type="button" class="gate-go" id="admin-extend" style="margin:0">Extend friend +7 days</button>
+<button type="button" class="gate-go" id="admin-revoke" style="margin:0">Revoke friend link</button>
+</div>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<input id="admin-newkey" type="password" autocomplete="off" placeholder="New owner key (min 16 chars)" aria-label="New owner key" style="flex:1;min-width:220px;padding:11px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink)">
+<button type="button" class="gate-go" id="admin-changekey" style="margin:0">Change owner key</button>
+</div>
+<div class="note" id="admin-msg" style="margin-top:10px"></div></div>
+
+<div class="panel" id="live-panel" style="display:none"><h3>Live mark</h3><div class="recon" id="live-mark"></div><div class="note" id="live-mark-note"></div></div>
+<div class="kpis" id="kpis"><p class="note">Loading…</p></div>
+<div class="panel"><h3>Reconciliation</h3><div class="recon" id="recon"></div><div class="costline" id="costline"></div><div class="note" id="recon-note"></div></div>
+<div class="tabs" id="tabs">
+<button data-tab="overview" class="active">Overview</button>
+<button data-tab="open">Open trades</button>
+<button data-tab="history">Trade history</button>
+<button data-tab="daily">Daily &amp; monthly</button>
+<button data-tab="stats">Statistics</button>
+<button data-tab="ai">AI &amp; decisions</button>
+<button data-tab="versions">Version history</button>
+<button data-tab="method">System &amp; method</button>
+</div>
+<section class="tab active" id="tab-overview">
+<h2>Equity growth</h2><div class="hint">Account equity and balance, USD — marked at each desk cycle.</div>
+<div id="chart"><p class="note">Loading…</p></div>
+<h2 style="margin-top:18px">Open positions</h2><div class="hint" id="open-hint"></div>
+<div id="open-table"><p class="note">Loading…</p></div><div class="note" id="open-note"></div>
+</section>
+<section class="tab" id="tab-open">
+<h2>Open trades</h2><div class="hint">Positions currently open — live prices, floating P/L matching the KPI exactly.</div>
+<div id="open-table-2"><p class="note">Loading…</p></div><div class="note" id="open-note-2"></div>
+</section>
+<section class="tab" id="tab-history">
+<h2>Trade history</h2><div class="hint">Interactive: hover any chart for values, click a symbol to filter, click table headers to sort, switch views and range. All figures from the trade ledger; all times Saudi Time.</div>
+<div class="stats" id="history-stats"></div>
+<div class="ctl" id="view-ctl" role="group" aria-label="Chart view">
+<button data-view="cum" class="active">Cumulative P/L</button><button data-view="equity">Equity curve</button><button data-view="dd">Drawdown</button><button data-view="daily">Daily P/L</button>
+<span style="flex:1"></span>
+<button data-range="all" class="active">All</button><button data-range="7">Last 7 trades</button><button data-range="14">Last 14</button>
+</div>
+<div class="chart-card"><h3 id="main-chart-title">Cumulative net P/L by trade</h3><div id="main-chart"></div></div>
+<div class="chart-grid">
+<div class="chart-card"><h3>Daily P/L (equity change)</h3><div id="daily-chart"></div></div>
+<div class="chart-card"><h3>Daily drawdown (worst % each day)</h3><div id="daily-dd-chart"></div></div>
+<div class="chart-card"><h3>Net P/L by symbol — click to filter</h3><div id="symbol-chart"></div></div>
+<div class="chart-card"><h3>Wins vs losses · R distribution</h3><div id="wl-chart"></div></div>
+</div>
+<div class="ctl" id="sym-ctl" role="group" aria-label="Symbol filter"></div>
+<div id="history-table"><p class="note">Loading…</p></div>
+</section>
+<section class="tab" id="tab-daily">
+<h2>Daily results</h2><div class="hint">Day P&amp;L is the change in equity from that day's day-start equity.</div>
+<div id="daily-table"><p class="note">Loading…</p></div><div class="note" id="daily-note"></div>
+<h2 style="margin-top:18px">Monthly results</h2>
+<div id="monthly-table"><p class="note">Loading…</p></div>
+</section>
+<section class="tab" id="tab-stats">
+<h2>Statistics</h2><div class="hint">Closed trades only, unless labelled.</div>
+<div class="stats" id="stats-grid"><p class="note">Loading…</p></div>
+<h2>Results by symbol</h2>
+<div id="symbol-table"><p class="note">Loading…</p></div>
+</section>
+<section class="tab" id="tab-ai">
+<h2>AI &amp; decisions</h2><div class="hint">What the AI decided on each trade, and the technical picture behind it.</div>
+<p style="font-size:14px;margin-bottom:14px">A trade is taken only when the pieces line up: the hourly trend points the same way, the local technical score is strong, and the AI confirms the setup with a score before the order goes in. Every trade below shows the AI score and which provider answered, the RSI and trend at entry, the market regime, and the protective stop set at entry. There is no fixed take-profit; a trade is closed by its stop or when the exit signal flips.</p>
+<div class="stats" id="ai-stats" style="margin-bottom:16px"></div>
+<h2>Open positions — decision detail</h2><div class="hint">AI score is directional: <b>0 = strong sell, 50 = neutral, 100 = strong buy</b> — a low score on a sell trade is strong sell conviction, not a weak signal. RSI and trend are the hourly technical readings at entry. Regime is the desk's market state for that symbol. Stop loss is the protective stop set at entry.</div>
+<div id="ai-open-table"><p class="note">Loading…</p></div>
+<h2 style="margin-top:18px">Closed trades — decision detail</h2><div class="hint">AI score is directional: <b>0 = strong sell, 50 = neutral, 100 = strong buy</b> — a low score on a sell trade is strong sell conviction, not a weak signal. Technical readings and exit reason for every closed trade.</div>
+<div id="ai-history-table"><p class="note">Loading…</p></div>
+</section>
+<section class="tab" id="tab-versions">
+<h2>Version history</h2><div class="hint">Major releases of the Aurum Sentinel EA.</div>
+<div id="changelog"><p class="note">Loading…</p></div>
+</section>
+<section class="tab" id="tab-method">
+<h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
+<p id="method-text" style="font-size:14px"></p>
+</section>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.11 · All times Saudi Time</div>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function money(n,dec){if(n===null||n===undefined)return "—";const d=(dec===undefined)?2:dec;return (n<0?"−$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function signed(n,dec){if(n===null||n===undefined)return "—";const d=(dec===undefined)?2:dec;return (n<0?"−$":"+$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function cls(n){return n>0?"pos":(n<0?"neg":"")}
+function price(sym,n){if(n===null||n===undefined)return "—";const d=sym==="XAUUSD"?2:(String(sym).endsWith("JPY")?3:5);return Number(n).toFixed(d)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function saudiFromUtc(t){if(String(t).includes("Saudi"))return t;const d=new Date(String(t).replace(" UTC","Z").replace(" ","T"));return isNaN(d)?t:saudiLabel(d)}
+function updLabel(m){if(m&&m.updated_label)return String(m.updated_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time";if(m&&m.updated_at)return m.updated_at;return "—"}
+function render(d){lastData=d;
+  const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
+  $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
+  $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
+  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.";
+  const cycleMs=Date.parse(String(m.updated_at||"").replace(" UTC","Z").replace(" ","T"));
+  const liveMs=d.live?Date.parse(d.live.marked_at):NaN;
+  const lv0=(d.live&&!isNaN(liveMs)&&!isNaN(cycleMs)&&liveMs>=cycleMs)?d.live:null;
+  const eqNow=lv0?lv0.equity:k.equity, flNow=lv0?lv0.floating:k.floating;
+  const netNow=Math.round((eqNow-10000)*100)/100, netPctNow=Math.round((eqNow-10000))/100;
+  const basis=lv0?"live":"desk hourly";
+  const kpi=[
+    ["Balance",money(k.balance),"after closed trades & costs",""],
+    ["Equity ("+basis+")",money(eqNow),lv0?"live mark · desk hourly "+money(k.equity):"desk hourly mark",""],
+    ["Floating P/L ("+basis+")",signed(flNow),d.open.length+" open"+(lv0?" · desk hourly "+signed(k.floating):""),cls(flNow)],
+    ["Net return ("+basis+")",(netPctNow>=0?"+":"−")+Math.abs(netPctNow).toFixed(2)+"%",signed(netNow)+" on equity · "+(k.net_balance_pct>=0?"+":"−")+Math.abs(k.net_balance_pct).toFixed(2)+"% balance",cls(netNow)],
+    ["Max drawdown",k.max_dd_pct.toFixed(2)+"%","trough "+money(k.dd_trough)+" · "+esc(saudiFromUtc(k.dd_trough_time)),""],
+    ["Win rate",k.win_rate.toFixed(1)+"%",k.wins+" wins · "+k.losses+" losses (gross)",""]
+  ];
+  $("kpis").innerHTML=kpi.map(x=>'<div class="kpi"><div class="l">'+x[0]+'</div><div class="v '+x[3]+'">'+x[1]+'</div><div class="s">'+x[2]+'</div></div>').join("");
+  const lv=lv0;
+  if(lv&&lv.positions&&lv.positions.length){
+    const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
+    $("live-panel").style.display="block";
+    $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
+    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh with PIN for a new live mark.";
+  }else{$("live-panel").style.display="none";}
+  $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
+  $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
+  $("recon-note").textContent=r.gross_note;
+  const useLive=!!(lv0&&d.open.every(o=>o.live_floating!==undefined));
+  const openSum=Math.round(d.open.reduce((a,o)=>a+(useLive?o.live_floating:o.floating),0)*100)/100;
+  console.assert(Math.abs(openSum-flNow)<0.02,"open sum != KPI floating",openSum,flNow);
+  const openHtml=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">Lot</th><th class="num">Entry</th><th class="num">'+(useLive?"Live price":"Mark")+'</th><th class="num">Floating P/L ('+basis+')</th><th>Opened</th></tr>'+d.open.map(o=>{const px=useLive?o.live_price:o.mark,fl=useLive?o.live_floating:o.floating;return '<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+o.lot+'</td><td class="num">'+price(o.symbol,o.entry)+'</td><td class="num">'+price(o.symbol,px)+'</td><td class="num '+cls(fl)+'">'+signed(fl)+'</td><td>'+o.opened+'</td></tr>'}).join("")+'<tr><td colspan="5"><b>Total floating ('+basis+')</b></td><td class="num '+cls(openSum)+'"><b>'+signed(openSum)+'</b></td><td></td></tr></table>':'<p>No open positions.</p>';
+  $("open-table").innerHTML=openHtml;$("open-table-2").innerHTML=openHtml;
+  $("open-hint").textContent=d.open.length+" open position"+(d.open.length===1?"":"s")+" · "+(useLive?"live prices — floating matches KPI exactly":"hourly bar-close marks");
+  $("open-note").textContent=d.open_note;$("open-note-2").textContent=d.open_note;
+  renderHistory(d);;
+  $("daily-table").innerHTML='<table><tr><th>Date</th><th class="num">Trades</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Balance Δ</th><th class="num">Equity Δ</th><th class="num">Balance</th><th class="num">Equity</th></tr>'+d.daily.map(x=>'<tr><td><b>'+x.date+'</b></td><td class="num">'+x.trades+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num '+cls(x.balance_change)+'">'+signed(x.balance_change)+'</td><td class="num '+cls(x.equity_change)+'">'+signed(x.equity_change)+'</td><td class="num">'+money(x.balance)+'</td><td class="num">'+money(x.equity)+'</td></tr>').join("")+'</table>';
+  $("daily-note").textContent=d.daily_note;
+  $("monthly-table").innerHTML='<table><tr><th>Month</th><th class="num">Trades</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net (balance)</th><th class="num">Net (equity)</th></tr>'+d.monthly.map(x=>'<tr><td><b>'+x.month+'</b></td><td class="num">'+x.trades+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net_balance)+'">'+signed(x.net_balance)+'</td><td class="num '+cls(x.net_equity)+'">'+signed(x.net_equity)+'</td></tr>').join("")+'</table>';
+  const s=d.stats;
+  const stats=[
+    ["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],
+    ["Wins / losses",s.wins+" / "+s.losses],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],
+    ["Gross win",money(s.gross_win)],["Gross loss",money(s.gross_loss)],
+    ["Avg gross / trade",money(s.avg_gross)],["Avg net / trade",money(s.avg_net)],
+    ["Best trade",money(s.best_gross)],["Worst trade",money(s.worst_gross)],
+    ["Total slippage",money(s.total_slippage)],["Max drawdown",s.max_dd_pct.toFixed(2)+"%"]
+  ];
+  $("stats-grid").innerHTML=stats.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  $("symbol-table").innerHTML='<table><tr><th>Symbol</th><th class="num">Trades</th><th class="num">Wins</th><th class="num">Losses</th><th class="num">Gross</th><th class="num">Costs</th><th class="num">Net</th><th class="num">Profit factor</th></tr>'+d.by_symbol.map(x=>'<tr><td><b>'+x.symbol+'</b></td><td class="num">'+x.trades+'</td><td class="num">'+x.wins+'</td><td class="num">'+x.losses+'</td><td class="num '+cls(x.gross)+'">'+signed(x.gross)+'</td><td class="num">'+money(x.costs)+'</td><td class="num '+cls(x.net)+'">'+signed(x.net)+'</td><td class="num">'+(x.profit_factor===null?"—":x.profit_factor.toFixed(2))+'</td></tr>').join("")+'</table>';
+  const ai=d.ai||{};
+  const aiProvider=d.open.length?d.open[d.open.length-1].ai_provider:(d.closed.length?d.closed[d.closed.length-1].ai_provider:"—");
+  $("ai-stats").innerHTML=[["AI calls",ai.calls??"—"],["AI answers used",ai.used??"—"],["AI fallbacks",ai.fallbacks??"—"],["AI provider",(aiProvider||"—").toUpperCase()]].map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  $("ai-open-table").innerHTML=d.open.length?'<table><tr><th>Symbol</th><th>Direction</th><th class="num">AI score</th><th>AI provider</th><th class="num">RSI</th><th>Trend</th><th>Regime</th><th class="num">Stop loss</th><th>Opened</th></tr>'+d.open.map(o=>'<tr><td><b>'+o.symbol+'</b></td><td class="'+(o.direction==="buy"?"buy":"sell")+'">'+o.direction+'</td><td class="num">'+(o.ai_score??"—")+'</td><td>'+(o.ai_provider||"—")+'</td><td class="num">'+(o.rsi??"—")+'</td><td>'+(o.trend||"—")+'</td><td>'+(o.regime||"—")+'</td><td class="num">'+price(o.symbol,o.sl)+'</td><td>'+o.opened+'</td></tr>').join("")+'</table>':'<p>No open positions.</p>';
+  $("ai-history-table").innerHTML='<table><tr><th>Symbol</th><th>Direction</th><th class="num">AI score</th><th>AI provider</th><th class="num">RSI</th><th>Trend</th><th>Exit reason</th><th class="num">Net</th></tr>'+d.closed.slice().reverse().map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td class="num">'+(t.ai_score??"—")+'</td><td>'+(t.ai_provider||"—")+'</td><td class="num">'+(t.rsi??"—")+'</td><td>'+(t.trend||"—")+'</td><td>'+(t.exit_reason||"—")+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td></tr>').join("")+'</table>';
+  const cl=d.changelog||[];
+  $("changelog").innerHTML=cl.length?'<table><tr><th>Version</th><th>Date</th><th>What changed</th></tr>'+cl.slice().reverse().map(e=>'<tr><td><b>'+esc(e.version)+'</b></td><td>'+esc(e.date)+'</td><td>'+esc(e.note)+'</td></tr>').join("")+'</table>':'<p>No version history yet.</p>';
+  $("method-text").textContent=d.method.text;
+  $("footer").textContent=m.footer;
+  drawChart(d.chart);
+  drawHistoryCharts(d);
+}
+let lastData=null;
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function drawChart(pts){
+  const cGrid=cssVar("--chart-grid"),cAxis=cssVar("--chart-axis"),cStart=cssVar("--chart-start"),cBal=cssVar("--chart-balance"),cEq=cssVar("--chart-equity"),cFill=cssVar("--chart-fill");
+  const W=960,H=260,PL=54,PR=14,PT=14,PB=26;
+  let mn=Infinity,mx=-Infinity;
+  pts.forEach(p=>{mn=Math.min(mn,p.balance,p.equity);mx=Math.max(mx,p.balance,p.equity)});
+  const pad=(mx-mn)*0.15||10;mn-=pad;mx+=pad;
+  const X=i=>PL+(i*(W-PL-PR))/(Math.max(pts.length-1,1));
+  const Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
+  const line=key=>pts.map((p,i)=>((i===0?"M":"L")+X(i).toFixed(1)+","+Y(p[key]).toFixed(1))).join(" ");
+  let grid="";
+  [0.25,0.5,0.75].forEach(f=>{const v=mn+(mx-mn)*f;grid+='<line x1="'+PL+'" y1="'+Y(v)+'" x2="'+(W-PR)+'" y2="'+Y(v)+'" stroke="'+cGrid+'"/><text x="'+(PL-6)+'" y="'+(Y(v)+4)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">$'+Math.round(v).toLocaleString()+'</text>'});
+  const startY=Y(10000);
+  const dots=pts.map((p,i)=>'<circle cx="'+X(i)+'" cy="'+Y(p.equity)+'" r="3" fill="'+cEq+'"><title>'+esc(saudiFromUtc(p.time))+" — equity "+money(p.equity)+" · "+esc(p.label)+'</title></circle>').join("");
+  const first=pts[0],last=pts[pts.length-1];
+  const area=line("equity")+" L"+X(pts.length-1).toFixed(1)+","+(H-PB)+" L"+X(0).toFixed(1)+","+(H-PB)+" Z";
+  $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Equity curve from '+money(first.equity)+' to '+money(last.equity)+'">'
+    +'<defs><linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+cFill+'" stop-opacity="0.14"/><stop offset="100%" stop-color="'+cFill+'" stop-opacity="0.01"/></linearGradient></defs>'
+    +grid
+    +'<path d="'+area+'" fill="url(#eqfill)" stroke="none"/>'
+    +'<line x1="'+PL+'" y1="'+startY+'" x2="'+(W-PR)+'" y2="'+startY+'" stroke="'+cStart+'" stroke-dasharray="5 4"/>'
+    +'<text x="'+(W-PR)+'" y="'+(startY-6)+'" font-size="10" fill="'+cStart+'" text-anchor="end">$10,000 start</text>'
+    +'<path d="'+line("balance")+'" fill="none" stroke="'+cBal+'" stroke-width="1.2"/>'
+    +'<path d="'+line("equity")+'" fill="none" stroke="'+cEq+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+    +dots
+    +'<text x="'+PL+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'">'+esc(saudiFromUtc(first.time))+'</text>'
+    +'<text x="'+(W-PR)+'" y="'+(H-8)+'" font-size="10" fill="'+cAxis+'" text-anchor="end">'+esc(saudiFromUtc(last.time))+'</text>'
+    +'</svg><div class="note">Gold line: equity. Muted line: balance. Dashed line: $10,000 start. Hover a dot for the mark.</div>';
+}
+
+let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
+function barChart(el,items,fmt,clickSym){
+  if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
+  const W=460,H=190,PL=8,PR=8,PT=18,PB=34,bw=(W-PL-PR)/items.length;
+  const mx=Math.max(...items.map(x=>Math.abs(x.v)),1),zero=PT+(H-PT-PB)/2,sc=(H-PT-PB)/2/mx;
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+zero+'" x2="'+(W-PR)+'" y2="'+zero+'" stroke="'+cssVar("--chart-grid")+'"/>'
+   +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
+  if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
+}
+function lineChart(el,vals,fmt,color,labels){
+  if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
+  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
+  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
+  const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
+   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
+   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+}
+function drawMainChart(d){
+  const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
+  const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
+  $("main-chart-title").textContent=titles[histState.view];
+  if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
+  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+}
+function syncSymCtl(){
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
+}
+function renderHistory(d){
+  if(!d)return;
+  const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
+  $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;renderHistory(lastData);}));
+  let rows=d.closed.map((t,i)=>({...t,_i:i})).filter(t=>histState.sym==="ALL"||t.symbol===histState.sym);
+  const key=histState.sort;
+  rows.sort((a,b)=>{const av=key==="closed"||key==="opened"?a._i:a[key],bv=key==="closed"||key==="opened"?b._i:b[key];return (av>bv?1:av<bv?-1:0)*histState.dir;});
+  const tot=Math.round(rows.reduce((a,t)=>a+t.net,0)*100)/100;
+  const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
+  $("history-table").innerHTML='<table><tr>'+cols.map(c=>'<th class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr>'
+   +rows.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!==null&&t.r_multiple!==undefined?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join("")
+   +'<tr><td colspan="9"><b>'+rows.length+' trades'+(histState.sym!=="ALL"?" · "+histState.sym:"")+' — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></table>';
+  document.querySelectorAll("#history-table th.sortable").forEach(th=>th.addEventListener("click",()=>{
+    if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}
+    renderHistory(lastData);
+  }));
+}
+function drawHistoryCharts(d){
+  const a=d.analytics||{},s=d.stats;
+  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
+  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  drawMainChart(d);
+  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
+  barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
+  const rs=(a.r_multiples||[]).filter(x=>x!==null);
+  barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
+  document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
+    if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
+    drawMainChart(lastData);
+  });
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
+  
+let histState={sym:"ALL",sort:"closed",dir:-1,view:"cum",range:"all"};
+function barChart(el,items,fmt,clickSym){
+  if(!items.length){el.innerHTML='<p class="note">No data yet.</p>';return;}
+  const W=460,H=190,PL=8,PR=8,PT=18,PB=34,bw=(W-PL-PR)/items.length;
+  const mx=Math.max(...items.map(x=>Math.abs(x.v)),1),zero=PT+(H-PT-PB)/2,sc=(H-PT-PB)/2/mx;
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+zero+'" x2="'+(W-PR)+'" y2="'+zero+'" stroke="'+cssVar("--chart-grid")+'"/>'
+   +items.map((x,i)=>{const h=Math.abs(x.v)*sc,y=x.v>=0?zero-h:zero;return '<rect '+(clickSym?'data-sym="'+x.short+'" style="cursor:pointer" ':'')+'x="'+(PL+i*bw+3)+'" y="'+y+'" width="'+Math.max(bw-6,2)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+(x.v>=0?cssVar("--pos"):cssVar("--coral"))+'"><title>'+esc(x.label)+": "+fmt(x.v)+'</title></rect><text x="'+(PL+i*bw+bw/2)+'" y="'+(H-18)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+esc(x.short)+'</text><text x="'+(PL+i*bw+bw/2)+'" y="'+(x.v>=0?y-4:y+h+12)+'" font-size="9" fill="'+cssVar("--chart-axis")+'" text-anchor="middle">'+fmt(x.v)+'</text>'}).join("")+'</svg>';
+  if(clickSym)el.querySelectorAll("rect[data-sym]").forEach(r=>r.addEventListener("click",()=>{histState.sym=(histState.sym===r.dataset.sym?"ALL":r.dataset.sym);renderHistory(lastData);syncSymCtl();}));
+}
+function lineChart(el,vals,fmt,color,labels){
+  if(vals.length<2){el.innerHTML='<p class="note">Not enough data yet.</p>';return;}
+  const W=960,H=220,PL=58,PR=14,PT=14,PB=26;
+  let mn=Math.min(...vals,0),mx=Math.max(...vals,0);const pad=(mx-mn)*0.15||1;mn-=pad;mx+=pad;
+  const X=i=>PL+i*(W-PL-PR)/(vals.length-1),Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB);
+  const path=vals.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img">'
+   +'<line x1="'+PL+'" y1="'+Y(0)+'" x2="'+(W-PR)+'" y2="'+Y(0)+'" stroke="'+cssVar("--chart-start")+'" stroke-dasharray="5 4"/>'
+   +'<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +vals.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+color+'"><title>'+esc(labels&&labels[i]?labels[i]+" — ":"")+fmt(v)+'</title></circle>').join("")
+   +'<text x="'+(PL-6)+'" y="'+(Y(mx-pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mx-pad)+'</text>'
+   +'<text x="'+(PL-6)+'" y="'+(Y(mn+pad)+4)+'" font-size="10" fill="'+cssVar("--chart-axis")+'" text-anchor="end">'+fmt(mn+pad)+'</text></svg>';
+}
+function drawMainChart(d){
+  const a=d.analytics||{},r=histState.range==="all"?1e9:+histState.range;
+  const titles={cum:"Cumulative net P/L by trade",equity:"Equity curve (desk hourly marks)",dd:"Drawdown curve (% below peak equity)",daily:"Daily P/L (equity change)"};
+  $("main-chart-title").textContent=titles[histState.view];
+  if(histState.view==="cum"){const v=(a.cum_net||[]).slice(-r);lineChart($("main-chart"),v,x=>signed(x,0),cssVar("--chart-equity"),v.map((_,i)=>"Trade "+( (a.cum_net.length-v.length)+i+1)));}
+  else if(histState.view==="equity"){const pts=(d.chart||[]).slice(-Math.max(r,2));lineChart($("main-chart"),pts.map(p=>p.equity),x=>money(x,0),cssVar("--chart-equity"),pts.map(p=>saudiFromUtc(p.time)));}
+  else if(histState.view==="dd"){const s=(a.dd_series||[]).slice(-Math.max(r,2));lineChart($("main-chart"),s.map(x=>-x.dd_pct),x=>Math.abs(x).toFixed(1)+"%",cssVar("--coral"),s.map(x=>saudiFromUtc(x.time)));}
+  else barChart($("main-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+}
+function syncSymCtl(){
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.classList.toggle("active",b.dataset.sym===histState.sym));
+}
+function renderHistory(d){
+  if(!d)return;
+  const syms=["ALL",...new Set(d.closed.map(t=>t.symbol))];
+  $("sym-ctl").innerHTML=syms.map(s=>'<button data-sym="'+s+'"'+(s===histState.sym?' class="active"':"")+'>'+s+'</button>').join("");
+  document.querySelectorAll("#sym-ctl button").forEach(b=>b.addEventListener("click",()=>{histState.sym=b.dataset.sym;renderHistory(lastData);}));
+  let rows=d.closed.map((t,i)=>({...t,_i:i})).filter(t=>histState.sym==="ALL"||t.symbol===histState.sym);
+  const key=histState.sort;
+  rows.sort((a,b)=>{const av=key==="closed"||key==="opened"?a._i:a[key],bv=key==="closed"||key==="opened"?b._i:b[key];return (av>bv?1:av<bv?-1:0)*histState.dir;});
+  const tot=Math.round(rows.reduce((a,t)=>a+t.net,0)*100)/100;
+  const cols=[["symbol","Symbol"],["direction","Direction"],["opened","Opened"],["closed","Closed"],["lot","Lot"],["entry","Entry"],["exit","Exit"],["gross","Gross"],["costs","Costs"],["net","Net"],["duration_h","Duration"],["r_multiple","R"]];
+  $("history-table").innerHTML='<table><tr>'+cols.map(c=>'<th class="sortable'+(["lot","entry","exit","gross","costs","net","duration_h","r_multiple"].includes(c[0])?" num":"")+'" data-sort="'+c[0]+'" title="Click to sort">'+c[1]+(histState.sort===c[0]?(histState.dir>0?" ▲":" ▼"):"")+'</th>').join("")+'</tr>'
+   +rows.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td class="'+(t.direction==="buy"?"buy":"sell")+'">'+t.direction+'</td><td>'+t.opened+'</td><td>'+t.closed+'</td><td class="num">'+t.lot+'</td><td class="num">'+price(t.symbol,t.entry)+'</td><td class="num">'+price(t.symbol,t.exit)+'</td><td class="num '+cls(t.gross)+'">'+signed(t.gross)+'</td><td class="num">'+money(t.costs)+'</td><td class="num '+cls(t.net)+'"><b>'+signed(t.net)+'</b></td><td class="num">'+(t.duration_h!==undefined?t.duration_h+"h":"—")+'</td><td class="num '+cls(t.r_multiple||0)+'">'+(t.r_multiple!==null&&t.r_multiple!==undefined?(t.r_multiple>=0?"+":"")+t.r_multiple.toFixed(2)+"R":"—")+'</td></tr>').join("")
+   +'<tr><td colspan="9"><b>'+rows.length+' trades'+(histState.sym!=="ALL"?" · "+histState.sym:"")+' — total net</b></td><td class="num '+cls(tot)+'"><b>'+signed(tot)+'</b></td><td colspan="2"></td></tr></table>';
+  document.querySelectorAll("#history-table th.sortable").forEach(th=>th.addEventListener("click",()=>{
+    if(histState.sort===th.dataset.sort)histState.dir*=-1;else{histState.sort=th.dataset.sort;histState.dir=1;}
+    renderHistory(lastData);
+  }));
+}
+function drawHistoryCharts(d){
+  const a=d.analytics||{},s=d.stats;
+  const hs=[["Closed trades",s.trades],["Win rate",s.win_rate.toFixed(1)+"%"],["Profit factor",s.profit_factor===null?"—":s.profit_factor.toFixed(2)],["Avg net / trade",money(s.avg_net)],["Avg duration",(a.avg_duration_h||0)+"h"],["Avg R",((a.avg_r||0)>=0?"+":"")+(a.avg_r||0).toFixed(2)+"R"],["Best day",a.best_day?signed(a.best_day.equity_change):"—"],["Worst day",a.worst_day?signed(a.worst_day.equity_change):"—"]];
+  $("history-stats").innerHTML=hs.map(x=>'<div class="stat"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join("");
+  drawMainChart(d);
+  barChart($("daily-chart"),(d.daily||[]).map(x=>({label:x.date,v:x.equity_change,short:x.date.slice(5)})),x=>signed(x,0));
+  barChart($("daily-dd-chart"),(a.daily_dd||[]).map(x=>({label:x.date+" worst drawdown",v:-x.max_dd_pct,short:x.date.slice(5)})),x=>Math.abs(x).toFixed(1)+"%");
+  barChart($("symbol-chart"),(d.by_symbol||[]).filter(x=>x.trades).map(x=>({label:x.symbol+" net — click to filter",v:x.net,short:x.symbol})),x=>signed(x,0),true);
+  const rs=(a.r_multiples||[]).filter(x=>x!==null);
+  barChart($("wl-chart"),[{label:"Wins (gross)",v:s.wins,short:"Wins"},{label:"Losses (gross)",v:-s.losses,short:"Losses"},{label:"Trades at or above +1R",v:rs.filter(x=>x>=1).length,short:"≥+1R"},{label:"Trades at or below -1R",v:-rs.filter(x=>x<=-1).length,short:"≤−1R"}],x=>Math.abs(x));
+  document.querySelectorAll("#view-ctl button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.view){histState.view=b.dataset.view;document.querySelectorAll("#view-ctl [data-view]").forEach(x=>x.classList.toggle("active",x===b));}
+    if(b.dataset.range){histState.range=b.dataset.range;document.querySelectorAll("#view-ctl [data-range]").forEach(x=>x.classList.toggle("active",x===b));}
+    drawMainChart(lastData);
+  });
+}
+document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");$("tab-"+b.dataset.tab).classList.add("active");
+}));
+const SB_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/get_trackrecord";
+const SB_REFRESH_RPC="https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/request_refresh";
+const SB_KEY="sb_publishable_VQAOrTNUPHrWnP0kXLYfUA_3I6XZZrG";
+let accessToken="";
+try{accessToken=localStorage.getItem("aurum-access-token")||"";}catch(e){}
+function loadLive(){
+  return fetch(SB_RPC,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:accessToken}),cache:"no-store"})
+    .then(r=>{if(!r.ok)throw new Error("supabase http "+r.status);return r.json()})
+    .then(d=>{if(!d)throw new Error("access denied");return d;});
+}
+function showLive(d,msg){
+  render(d);
+  const n=$("live-note");n.className="ok";n.style.display="block";
+  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh with PIN")+".";
+}
+function fetchLatest(){
+  return loadLive();
+}
+function loadInitial(){
+  const n=$("live-note");n.className="ok";n.style.display="block";n.textContent="Loading latest record…";
+  $("kpis").classList.add("loading");
+  fetchLatest().then(d=>{$("kpis").classList.remove("loading");showLive(d)}).catch(()=>{
+    $("kpis").classList.remove("loading");
+    n.className="err";n.style.display="block";
+    n.innerHTML='Live data could not be loaded. No stale trades are shown. <button type="button" id="retry-load" style="font:inherit;text-decoration:underline;background:none;border:none;color:inherit;cursor:pointer;padding:0">Retry</button>';
+    const rb=$("retry-load");if(rb)rb.addEventListener("click",loadInitial);
+  });
+}
+function saudiLabel(date){
+  try{
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(date);
+    const g=t=>{const x=parts.find(p=>p.type===t);return x?x.value:""};
+    return g("weekday")+" "+g("day")+" "+g("month")+" "+g("year")+" · "+g("hour")+":"+g("minute")+" Saudi Time";
+  }catch(e){return date.toLocaleString()+" Saudi Time";}
+}
+function showChecked(checkedAt,snapshotMeta){
+  const el=$("checked-line");if(!el||!checkedAt)return;
+  el.textContent="Last checked "+saudiLabel(checkedAt)+(snapshotMeta?" — record current as of "+updLabel(snapshotMeta)+" desk cycle.":"");
+  el.classList.add("show");
+}
+(function restoreChecked(){
+  try{const v=localStorage.getItem("aurum-last-checked");if(v){const d=new Date(v);if(!isNaN(d))showChecked(d,null);}}catch(e){}
+})();
+const PIN_HASH="fc17d9581b0edc8ed0e50d949885898daefd556e9789f9792de907644e920283";
+async function pinOk(pin){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aurum-refresh-"+pin));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  return hex===PIN_HASH;
+}
+let gateUnlocked=false;
+function unlockGate(){
+  if(gateUnlocked)return;gateUnlocked=true;
+  $("gate-overlay").classList.remove("open");
+  loadInitial();
+  setTimeout(refreshAdmin,300);
+}
+function showGate(msg){
+  if(msg)$("gate-msg").textContent=msg;
+  $("gate-overlay").classList.add("open");
+  setTimeout(()=>$("gate-input").focus(),50);
+}
+async function tryToken(token,fromLink){
+  accessToken=token||"";
+  try{
+    const d=await loadLive();
+    try{localStorage.setItem("aurum-access-token",accessToken);}catch(e){}
+    if(fromLink){try{history.replaceState(null,"",location.pathname);}catch(e){}}
+    unlockGate();
+    showLive(d);
+    return true;
+  }catch(e){
+    accessToken="";
+    try{localStorage.removeItem("aurum-access-token");}catch(e2){}
+    return false;
+  }
+}
+async function gateInit(){
+  const token=new URLSearchParams(location.search).get("share");
+  if(token){
+    if(await tryToken(token,true))return;
+    showGate("That share link is not valid, expired, or revoked. Please ask the owner for a new link, or enter the owner key.");
+    return;
+  }
+  if(accessToken){
+    if(await tryToken(accessToken,false))return;
+  }
+  showGate();
+}
+$("gate-input").addEventListener("input",()=>{$("gate-err").style.display="none";});
+$("gate-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("gate-go").click();});
+$("gate-go").addEventListener("click",async()=>{
+  const key=$("gate-input").value.trim();
+  if(!key||!(await tryToken(key,false))){
+    $("gate-err").style.display="block";$("gate-input").value="";$("gate-input").focus();return;
+  }
+});
+gateInit();
+
+async function rpc(name,args){
+  const r=await fetch("https://zvtuokfidksyyeazyvwl.supabase.co/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args),cache:"no-store"});
+  if(!r.ok)throw new Error(name+" http "+r.status);
+  return r.json();
+}
+async function refreshAdmin(){
+  try{
+    const st=await rpc("access_status",{p_token:accessToken});
+    if(!st||st.label!=="owner"){$("admin-panel").style.display="none";return;}
+    $("admin-panel").style.display="block";
+    $("admin-status").textContent="Site is "+(st.locked?"LOCKED — friend link gets no data":"UNLOCKED")+" · Friend link "+(st.friend_revoked?"revoked":"active")+(st.friend_expires_at?" · expires "+saudiLabel(new Date(st.friend_expires_at)):"");
+  }catch(e){}
+}
+function adminMsg(m){$("admin-msg").textContent=m;}
+$("admin-lock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:true})?"Site locked. Friend link now gets no data.":"Lock failed.");refreshAdmin();}catch(e){adminMsg("Lock failed: "+e.message);}});
+$("admin-unlock").addEventListener("click",async()=>{try{adminMsg(await rpc("set_site_lock",{p_owner_token:accessToken,p_locked:false})?"Site unlocked.":"Unlock failed.");refreshAdmin();}catch(e){adminMsg("Unlock failed: "+e.message);}});
+$("admin-extend").addEventListener("click",async()=>{try{const v=await rpc("extend_share",{p_owner_token:accessToken,p_label:"friend-7d",p_days:7});adminMsg(v?"Friend link extended to "+saudiLabel(new Date(v))+".":"Extend failed.");refreshAdmin();}catch(e){adminMsg("Extend failed: "+e.message);}});
+$("admin-revoke").addEventListener("click",async()=>{if(!confirm("Revoke friend link now?"))return;try{adminMsg(await rpc("revoke_share",{p_owner_token:accessToken,p_label:"friend-7d"})?"Friend link revoked.":"Revoke failed.");refreshAdmin();}catch(e){adminMsg("Revoke failed: "+e.message);}});
+$("admin-changekey").addEventListener("click",async()=>{const nk=$("admin-newkey").value.trim();if(nk.length<16){adminMsg("New owner key must be at least 16 characters.");return;}try{const ok=await rpc("change_owner_key",{p_current:accessToken,p_new:nk});if(ok){accessToken=nk;try{localStorage.setItem("aurum-access-token",nk);}catch(e){}$("admin-newkey").value="";adminMsg("Owner key changed. Old key no longer works.");}else adminMsg("Change failed.");}catch(e){adminMsg("Change failed: "+e.message);}});
+const pinOverlay=$("pin-overlay"),pinInput=$("pin-input"),pinErr=$("pin-err"),refreshBtn=$("refresh-btn"),refreshLabel=$("refresh-label");
+function openPin(){pinErr.style.display="none";pinInput.value="";pinOverlay.classList.add("open");setTimeout(()=>pinInput.focus(),50);}
+function closePin(){pinOverlay.classList.remove("open");pinInput.value="";}
+refreshBtn.addEventListener("click",openPin);
+$("pin-cancel").addEventListener("click",closePin);
+pinOverlay.addEventListener("click",e=>{if(e.target===pinOverlay)closePin();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pinOverlay.classList.contains("open"))closePin();});
+pinInput.addEventListener("input",()=>{pinInput.value=pinInput.value.replace(/\D/g,"").slice(0,4);pinErr.style.display="none";});
+pinInput.addEventListener("keydown",e=>{if(e.key==="Enter")$("pin-go").click();});
+$("pin-go").addEventListener("click",async()=>{
+  const pin=pinInput.value;
+  if(pin.length!==4||!(await pinOk(pin))){
+    pinErr.style.display="block";pinInput.value="";pinInput.focus();return;
+  }
+  closePin();
+  refreshBtn.disabled=true;refreshBtn.classList.add("loading");refreshLabel.textContent="Refreshing…";
+  const note=$("live-note");note.className="ok";note.style.display="block";
+  note.textContent="Request sent — updating current P&L…";
+  try{
+    // True on-demand refresh: signal via Supabase refresh_requests
+    // (anon INSERT only), local zero-token hook rebuilds+publishes,
+    // then poll until a newer snapshot (published_at) lands.
+    const prevPub=(lastData&&lastData.meta&&(lastData.meta.published_at||lastData.meta.updated_at))||"";const clickAt=Date.now();const prevLive=(lastData&&lastData.live&&lastData.live.marked_at)||"";
+    let sent=false;
+    try{
+      {
+        const r=await fetch(SB_REFRESH_RPC,{
+          method:"POST",
+          headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+          body:JSON.stringify({p_token:accessToken}),cache:"no-store"});
+        if(!r.ok)throw new Error("request http "+r.status);
+        const accepted=await r.json();
+        if(accepted!==true)throw new Error("owner key required for refresh");
+        sent=true;
+        try{localStorage.setItem("aurum-refresh-sent",String(Date.now()));}catch(e){}
+      }
+    }catch(e){note.textContent="Refresh request could not be sent ("+e.message+") — checking latest record…";}
+    let d=null,fresh=false;
+    const deadline=Date.now()+60000;
+    while(Date.now()<deadline){
+      await new Promise(res=>setTimeout(res,1000));
+      try{d=await loadLive();}catch(e){continue;}
+      const pub=(d.meta&&(d.meta.published_at||d.meta.updated_at))||"";
+      const lm=(d.live&&d.live.marked_at)||"";
+      if(pub&&pub!==prevPub&&lm&&lm!==prevLive&&Date.parse(lm)>=clickAt-120000){fresh=true;break;}
+      /* throttled insert: still poll for in-flight update */
+    }
+    if(!d)d=await fetchLatest();
+    const checkedAt=new Date();
+    try{localStorage.setItem("aurum-last-checked",checkedAt.toISOString());}catch(e){}
+    showLive(d,fresh?"Updated ✓ Current live P&L loaded":"Not updated yet — showing previous record");
+    if(sent&&!fresh){
+      note.textContent="Request sent, but no new live mark arrived within 60 seconds — previous record shown, NOT current P&L. Please try Refresh again in a minute.";
+    }
+    showChecked(checkedAt,d.meta);
+    refreshLabel.textContent=fresh?"Updated ✓":"Checked ✓";
+  }catch(e){
+    const n=$("live-note");n.className="err";n.style.display="block";
+    n.textContent=lastData?"Refresh failed — showing the last loaded record above. Please try again in a moment.":"Refresh failed — no record loaded yet. Please try again in a moment.";
+    refreshLabel.textContent="Retry";
+  }finally{
+    refreshBtn.disabled=false;refreshBtn.classList.remove("loading");
+    setTimeout(()=>{refreshLabel.textContent="Refresh";},3000);
+  }
+});
+(function(){
+  const btn=$("theme-btn"),label=$("theme-label"),icon=$("theme-icon");
+  function apply(t,persist){
+    document.documentElement.setAttribute("data-theme",t);
+    btn.setAttribute("aria-pressed",t==="dark"?"true":"false");
+    label.textContent=t==="dark"?"Light mode":"Dark mode";
+    icon.textContent=t==="dark"?"☀":"☾";
+    if(persist){try{localStorage.setItem("aurum-theme",t);}catch(e){}}
+    if(lastData&&lastData.chart)drawChart(lastData.chart);
+  }
+  apply(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light",false);
+  btn.addEventListener("click",()=>apply(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark",true));
+})();
+</script>
+</body>
+</html>
