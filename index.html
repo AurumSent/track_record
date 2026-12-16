@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="page-build" content="2026-12-16.19">
+<meta name="page-build" content="2026-12-16.20">
 <script>(function(){try{var t=localStorage.getItem("aurum-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <style>
 :root{--paper:#F3EADB;--surface:#FFF9EE;--ink:#1E3329;--muted:#43564A;--forest:#2D493B;--forest2:#22392E;--gold:#2D493B;--gold-soft:#5A7A68;--coral:#FF7F50;--coral-ink:#A63E1F;--rule:#C4CDB9;--rule-soft:#E2DCC8;--pos:#1F6B3E;--neg:#A63A22;--chart-grid:#DDD6C2;--chart-axis:#43564A;--chart-start:#FF7F50;--chart-balance:#8A9A8C;--chart-equity:#2D493B;--chart-fill:#FF7F50;--serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--shadow:0 18px 40px rgba(45,73,59,.16),0 3px 10px rgba(45,73,59,.10)}
@@ -116,15 +116,15 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <div class="updated-pill" id="updated-pill"><span class="dot"></span><span id="updated-text">Loading latest record…</span></div>
 <button class="refresh-btn" id="refresh-btn" type="button"><span class="spin">↻</span><span id="refresh-label">Refresh</span></button>
 <div class="checked-line" id="checked-line" aria-live="polite"></div>
-<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.</div>
+<div class="sub" id="disclaimer">Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.</div>
 <div class="meta" id="meta-line">Loading latest record…</div>
 </div></header>
 <div class="pin-overlay" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
 <div class="pin-card">
-<h3 id="pin-title">Enter PIN to refresh</h3>
-<p>Enter your 4-digit PIN to load the latest results.</p>
-<input id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="4-digit PIN">
-<div class="pin-err" id="pin-err">Incorrect PIN — please try again.</div>
+<h3 id="pin-title">Enter password to refresh</h3>
+<p>Enter the same password you used to unlock, to load the latest results.</p>
+<input id="pin-input" type="password" inputmode="numeric" autocomplete="off" aria-label="Password">
+<div class="pin-err" id="pin-err">Incorrect password — please try again.</div>
 <div class="pin-actions"><button type="button" id="pin-cancel">Cancel</button><button type="button" class="pin-go" id="pin-go">Refresh</button></div>
 </div>
 </div>
@@ -225,7 +225,7 @@ html[data-theme="dark"] .tab h2{color:#F3EADB}
 <h2>System &amp; method</h2><div class="hint">How this record is produced.</div>
 <p id="method-text" style="font-size:14px"></p>
 </section>
-<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.19 · All times Saudi Time</div>
+<footer id="footer"></footer><div class="note" style="text-align:center">Page build 2026-12-16.20 · All times Saudi Time</div>
 </div>
 <script>
 function $(id){return document.getElementById(id)}
@@ -243,7 +243,7 @@ function render(d){lastData=d;
   const m=d.meta,k=d.kpis,r=d.reconciliation,c=d.costs;
   $("meta-line").innerHTML="Started <b>"+esc(m.started)+"</b> · Window <b>"+esc(m.window)+"</b> · Starting balance <b>"+money(m.start_balance)+"</b> · "+esc(m.currency)+" · Symbols <b>"+m.symbols.join(" · ")+"</b> · "+esc(m.refresh);
   $("updated-text").textContent="Desk cycle "+updLabel(m)+(m.published_label?" · Published "+String(m.published_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":"");
-  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on PIN Refresh. Not a broker account, no real funds traded.";
+  $("disclaimer").textContent="Demo simulation — desk decisions hourly; live mark is display only, refreshed on every publish and on Refresh. Not a broker account, no real funds traded.";
   const cycleMs=Date.parse(String(m.updated_at||"").replace(" UTC","Z").replace(" ","T"));
   const liveMs=d.live?Date.parse(d.live.marked_at):NaN;
   const lv0=(d.live&&!isNaN(liveMs)&&!isNaN(cycleMs)&&liveMs>=cycleMs)?d.live:null;
@@ -265,7 +265,7 @@ function render(d){lastData=d;
     const lbl=String(lv.marked_label||"").replace(/\s*Riyadh\s*$/,"")+" Saudi Time";
     $("live-panel").style.display="block";
     $("live-mark").innerHTML="Live mark <b>"+esc(lbl)+"</b> — floating <b class=\""+cls(lv.floating)+"\">"+signed(lv.floating)+"</b>, equity <b>"+money(lv.equity)+"</b>";
-    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh with PIN for a new live mark.";
+    $("live-mark-note").textContent=lv.positions.map(p=>p.symbol+" "+price(p.symbol,p.price)+" ("+signed(p.floating)+")").join(" · ")+" — display only; official desk record above is marked hourly and desk decisions remain hourly. Press Refresh for a new live mark.";
   }else{$("live-panel").style.display="none";}
   $("recon").innerHTML="Start "+money(r.start)+" · closed gross <b class=\""+cls(r.gross)+"\">"+signed(r.gross)+"</b> · slippage −"+money(r.slippage)+" → balance <b>"+money(r.balance)+"</b> · desk hourly floating <b class=\""+cls(r.floating)+"\">"+signed(r.floating)+"</b> → desk hourly equity <b>"+money(r.equity)+"</b>";
   $("costline").textContent="Costs under the FBS-realistic model: entry spread "+money(c.entry_spread)+" · exit spread "+money(c.exit_spread)+" · slippage "+money(c.slippage)+" (closed "+money(c.slippage_closed)+" + open "+money(c.slippage_open)+") · all-in "+money(c.all_in);
@@ -509,7 +509,7 @@ function loadStamp(){return fetch(SB_STAMP_RPC,{method:"POST",headers:{apikey:SB
 function showLive(d,msg){
   render(d);
   const n=$("live-note");n.className="ok";n.style.display="block";
-  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh with PIN")+".";
+  const cm=Date.parse(String(d.meta.updated_at||"").replace(" UTC","Z").replace(" ","T"));const lm=d.live?Date.parse(d.live.marked_at):NaN;const fresh=d.live&&lm>=cm;n.textContent=(msg||"Record loaded")+" — desk cycle "+updLabel(d.meta)+(fresh?" · live mark "+String(d.live.marked_label).replace(/\s*Riyadh\s*$/,"")+" Saudi Time":" · no fresh live mark — desk hourly figures shown; press Refresh")+".";
 }
 function fetchLatest(){
   return loadLive();
@@ -539,12 +539,6 @@ function showChecked(checkedAt,snapshotMeta){
 (function restoreChecked(){
   try{const v=localStorage.getItem("aurum-last-checked");if(v){const d=new Date(v);if(!isNaN(d))showChecked(d,null);}}catch(e){}
 })();
-const PIN_HASH="fc17d9581b0edc8ed0e50d949885898daefd556e9789f9792de907644e920283";
-async function pinOk(pin){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("aurum-refresh-"+pin));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  return hex===PIN_HASH;
-}
 let gateUnlocked=false;
 function unlockGate(){
   if(gateUnlocked)return;gateUnlocked=true;
@@ -620,13 +614,16 @@ refreshBtn.addEventListener("click",openPin);
 $("pin-cancel").addEventListener("click",closePin);
 pinOverlay.addEventListener("click",e=>{if(e.target===pinOverlay)closePin();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pinOverlay.classList.contains("open"))closePin();});
-pinInput.addEventListener("input",()=>{pinInput.value=pinInput.value.replace(/\D/g,"").slice(0,4);pinErr.style.display="none";});
+pinInput.addEventListener("input",()=>{pinErr.style.display="none";});
 pinInput.addEventListener("keydown",e=>{if(e.key==="Enter")$("pin-go").click();});
 $("pin-go").addEventListener("click",async()=>{
-  const pin=pinInput.value;
-  if(pin.length!==4||!(await pinOk(pin))){
+  const pin=pinInput.value.trim();
+  let label=null;
+  try{const st=await rpc("access_status",{p_token:pin});label=st&&st.label;}catch(e){}
+  if(label!=="owner"&&label!=="owner-pin"){
     pinErr.style.display="block";pinInput.value="";pinInput.focus();return;
   }
+  accessToken=pin;try{localStorage.setItem("aurum-access-token",pin);}catch(e){}
   closePin();
   refreshBtn.disabled=true;refreshBtn.classList.add("loading");refreshLabel.textContent="Refreshing…";
   const note=$("live-note");note.className="ok";note.style.display="block";
